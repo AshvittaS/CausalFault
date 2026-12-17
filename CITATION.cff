@@ -5,11 +5,14 @@ type: software
 authors:
   - family-names: A
     given-names: Madhumitha
+    orcid: "https://orcid.org/0009-0007-6788-1913"
     affiliation: "Department of Computer Science and Business Systems, Bannari Amman Institute of Technology, Sathyamangalam, Tamil Nadu 638401, India"
   - family-names: S
     given-names: Ashvitta
+    orcid: "https://orcid.org/0009-0008-2515-9233"
     affiliation: "Department of Computer Science and Business Systems, Bannari Amman Institute of Technology, Sathyamangalam, Tamil Nadu 638401, India"
-repository-code: "https://github.com/AshvittaS/casualfault"
+repository-code: "https://github.com/AshvittaS/CausalFault"
+doi: 10.5281/zenodo.25314358
 version: 0.2.0
 date-released: 2026-12-04
 license: MIT

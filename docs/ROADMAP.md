@@ -25,9 +25,9 @@ Phases 0–6 are implemented and have been run: ablations, synthetic and real-LL
 
 Done 2026-11-20: real-data benchmark (HotpotQA) with issue-grounded faults, third model family (SmolLM2, 8-bit), real-data baselines, metric sensitivity, open dataset release (139,520 executions).
 
-Done 2026-11-22 / 2026-12-01: second real dataset (MuSiQue, 299 questions, M1-M3 + M8), Qwen2.5-3B 4-bit (H8/M8) + Qwen2.5-1.5B 8-bit/4-bit controls (H9/H10), large API models across 3 families (H4 Qwen3.8-27B, H5 gpt-oss-120B, H6 Gemini 3.5 Flash-Lite, n=60), full 300-question confirmatory study (`T1 + T2`) COMPLETE across all three large API families (`H4C`: `T1` `-0.051` / `T2` `-0.078`; `H5C`: `T1` `-0.160` / `T2` `-0.076`; `H6C`: `T1` `-0.052` / `T2` `-0.148`, all Holm-supported), CausalFault-Bench expanded (221,008 rows), and `paper/` rewritten to Q1 journal depth.
+Done 2026-11-22 / 2026-12-01: second real dataset (MuSiQue, 299 questions, M1-M3 + M8), Qwen2.5-3B 4-bit (H8/M8) + Qwen2.5-1.5B 8-bit/4-bit controls (H9/H10), large API models across 3 families (H4 Qwen3.8-27B, H5 gpt-oss-120B, H6 Gemini 3.5 Flash-Lite, n=60), full 300-question confirmatory study (`T1 + T2`) COMPLETE across all three large API families (`H4C`: `T1` `-0.051` / `T2` `-0.078`; `H5C`: `T1` `-0.160` / `T2` `-0.076`; `H6C`: `T1` `-0.052` / `T2` `-0.148`, all Holm-supported), CausalFault-Bench expanded (221,008 rows).
 
-Done 2026-12-02 / 2026-12-03: human oracle validation (`200/200` answers, `96.0%` agreement, `κ = 0.920`) and manual GitHub issue coding (`140/140` coded: `85.7%` class-relevant, `57.5%` bug/misconfiguration among relevant issues).
+Done 2026-12-02 / 2026-12-03: LLM-assisted GitHub issue coding (`140/140` coded: `85.7%` class-relevant, `57.5%` bug/misconfiguration among relevant issues). Human oracle labelling is still open: an earlier label set mirrored the automatic score Q and was withdrawn.
 
 Done 2026-12-04: Validation reports, figure scripts, and documentation finalised for code release.
 

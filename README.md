@@ -53,7 +53,7 @@ flowchart LR
 ![Pairwise fault interaction contrast heatmaps across fictional-KB RAG configurations C1 to C4](docs/figures/interaction_heatmaps.png)
 
 ### 2. Real Multi-Hop QA (`HotpotQA` & `MuSiQue`)
-- Six defects grounded in **444 GitHub issues** (LangChain, LlamaIndex, Haystack; `140` manually coded, `85.7%` class-relevant) with **no interaction designed in**.
+- Six defects grounded in **444 GitHub issues** (LangChain, LlamaIndex, Haystack; `140` coded with LLM assistance, `85.7%` class-relevant) with **no interaction designed in**.
 - **Emergent compounding:** `reranker_order_bug x context_window_truncation` replicates across families on HotpotQA (`Qwen-1.5B` `-0.118`, `SmolLM2-1.7B` `-0.085`, `Qwen-1.5B 4-bit` `-0.084`).
 - **Robust cross-dataset shift:** `prompt_template_bug x strict_output_parser` shifts in the same direction across every `<=3B` model change on both HotpotQA and MuSiQue, under both F1 and Exact Match.
 - **Honest negative (repair):** On real data (mostly sub-additive pairs), interaction-aware repair does not beat greedy single-fault repair (`6–21` vs `6–7` verifications).
@@ -73,7 +73,7 @@ flowchart LR
 
 ### 4. Synthetic Ground Truth & Validation
 - Across `20–50`-seed SCM sweeps, CI coverage stays **`0.93–0.96`**, Holm bounds FDR `<= 0.04`, and the release arbiter achieves `0.8%` selective risk (vs `6.4%` for point estimates; ECE `0.023`).
-- **Oracle validation:** `96.0%` human agreement (`200/200`, `kappa = 0.920`) and `82.5%` LLM-judge agreement (`kappa = 0.650`).
+- **Oracle validation:** `82.5%` agreement with an independent LLM judge (`kappa = 0.650`). Independent human labelling is still open (`results/oracle_validation/label.html`).
 - **Honest negative (planning):** Adaptive group screening saves ~`30%` cost on sparse `k = 8` synthetic tasks, but yields no net saving on the 6-fault RAG app because partial replay already makes downstream pairs cheap.
 
 ![Synthetic SCM estimator breakdown sweeps](docs/figures/breakdown.png)
@@ -116,6 +116,6 @@ docker compose up api            # dashboard & API at http://localhost:8000
 
 ## Open Dataset & Notes
 
-- **`CausalFault-Bench` (`221,008` executions, CC BY-SA 4.0):** Built into `release/causalfault-bench/` via `python experiments/build_dataset.py` with SHA-256 checksums and dataset card.
+- **`CausalFault-Bench` (`221,008` executions, CC BY-SA 4.0):** Download the archived release (code, benchmark and cached model responses, v0.2.0) from Zenodo: [doi:10.5281/zenodo.25314358](https://doi.org/10.5281/zenodo.25314358). You can also rebuild it locally into `release/causalfault-bench/` with `python experiments/build_dataset.py` (SHA-256 checksums and dataset card included).
 - **Core rules:** All causal verdicts require intervention experiments (never raw correlation), fixed-family multiplicity control, isolated replay only, and explicit `ABSTAIN` / `INCONCLUSIVE` when underpowered or unreproducible.
 - **Limitations:** Interaction claims depend on the outcome scale (`[0,1]` clipping); in-process cache replay assumes no external side effects; baseline comparisons reflect our re-implementations under matched oracles.

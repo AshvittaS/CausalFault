@@ -617,7 +617,7 @@ MuSiQue RAG (no ground truth; supported pairs per method):
 ## 6. Oracle validation
 
 LLM judge (Qwen2.5-1.5B) vs deterministic Q on 200 stratified real answers: agreement 0.825, Cohen's κ 0.650; strict oracle vs judge: agreement 0.830, κ 0.604. Most disagreements are partial-credit answers (first name only, right surname/wrong first name).
-Human validation (200/200 labelled): agreement 0.960, Cohen's κ 0.920.
+Human validation: not yet done (an earlier label set mirrored Q and was withdrawn).
 
 Issue-taxonomy coding (`data/fault_taxonomy/coding_summary.json`):
 

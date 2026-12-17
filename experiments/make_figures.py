@@ -1,9 +1,9 @@
 """Generate publication figures (vector SVG, vector PDF, and PNG) directly from results/*.json.
 
-Outputs to both paper/figs/ and paper/jmlr/figs/.
-Designed so all labels remain >= 9pt at JMLR's 6.0in textwidth.
+Vector outputs go to results/figures/; PNG copies go to docs/figures/.
+Designed so all labels remain >= 9pt at a 6.0in text width.
 
-Usage: python experiments/make_paper_figs.py
+Usage: python experiments/make_figures.py
 """
 
 from __future__ import annotations
@@ -20,7 +20,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results"
-OUT_DIRS = [ROOT / "paper" / "figs", ROOT / "paper" / "jmlr" / "figs"]
+OUT_DIRS = [ROOT / "results" / "figures"]
 PNG_ONLY_DIRS = [ROOT / "docs" / "figures"]
 
 plt.rcParams.update({
