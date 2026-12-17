@@ -112,7 +112,8 @@ def main() -> None:
         with open(OUT / "outcomes" / f"{bench}.jsonl", "w", encoding="utf-8") as fh:
             for (cfg, cell), r in sorted(latest.items()):
                 configs.setdefault(bench, {})[cfg] = {
-                    k: v for k, v in r["app_config"].items() if k != "name"}
+                    k: (public_model_id(v) if k == "model_id" else v)
+                    for k, v in r["app_config"].items() if k != "name"}
                 names = r.get("fault_names")
                 for qid, ans, y in zip(r["qids"], r["answers"], r["y"]):
                     q = qtext.get(qid, {})
@@ -206,6 +207,17 @@ if __name__ == "__main__":
 '''
 
 
+def public_model_id(model_id: str) -> str:
+    """Map a local checkpoint path (.../models/<name>) to its public Hugging Face id."""
+    m = model_id.replace("\\", "/")
+    if "/models/" in m:
+        name = m.split("/models/")[-1]
+        orgs = {"Qwen": "Qwen", "SmolLM": "HuggingFaceTB"}
+        org = next((o for pre, o in orgs.items() if name.startswith(pre)), None)
+        return f"{org}/{name}" if org else name
+    return m
+
+
 def card(stats: dict) -> str:
     rows = "\n".join(f"| `{b}` | {s['questions']} | {', '.join(s['configs'])} | {s['cells_per_config']} | "
                      f"{s['rows']:,} |" for b, s in stats.items())
@@ -280,6 +292,20 @@ design), one question, the application's answer and its quality score. All cells
 * HotpotQA retrieval runs over each question's 10 provided paragraphs (distractor setting),
   not a full-Wikipedia index.
 * Faults are representative instances of defect classes, not reproductions of specific bugs.
+
+## Source and citation
+Code: https://github.com/AshvittaS/CausalFault. Archived release (code, this benchmark and the cached
+model responses, v0.2.0): https://doi.org/10.5281/zenodo.25314358.
+
+```bibtex
+@misc{{causalfault2026,
+  author = {{Madhumitha A and Ashvitta S}},
+  title  = {{CausalFault v0.2.0: Paired Factorial Fault Injection for LLM Applications and the CausalFault-Bench Benchmark}},
+  year   = {{2026}},
+  publisher = {{Zenodo}},
+  doi    = {{10.5281/zenodo.25314358}}
+}}
+```
 
 ## Licence and attribution
 CC BY-SA 4.0. The `hotpotqa_rag` subset redistributes HotpotQA questions and answers
